@@ -1,110 +1,47 @@
 ![Tianheng Zhao — Medical AI and software engineering, Sydney, Australia](cover.svg)
 
-I'm **Tianheng Zhao**, a research student at the **University of Technology Sydney (UTS)**. I study how to evaluate AI-generated medical reports. Outside research, I build desktop software, optimisation tools and games.
+I’m **Tianheng Zhao**, a research student at the **University of Technology Sydney (UTS)**. I study how to evaluate AI-generated medical reports. I also build data pipelines, decision tools and real-time simulations in Python, JavaScript and C++.
 
-[Software & AI](#software--ai) · [Research](#research) · [Games & optimisation](#games--optimisation) · [简体中文](README.zh-CN.md)
+[Software & data](#software--data) · [Research](#research) · [Games & optimisation](#games--optimisation) · [简体中文](https://github.com/Aatorx11/Aatorx11/blob/main/README.zh-CN.md)
 
-## Software & AI
+## Software & data
 
-<img align="right" src="dragon.png" alt="The white and violet dragon companion writing in a notebook" width="112">
+### [Sydney apartment valuation](https://github.com/Aatorx11/microburbs-task5)
 
-### Dragon Companion
+I worked on data cleaning, feature extraction and clustering design for a Microburbs Hackathon team. I also co-authored the [technical report](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026#technical-report). [Team credits](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026/blob/main/CONTRIBUTORS.md)
 
-`Electron` `JavaScript`
+My JavaScript sample shows why a July sale published in September must stay out of an August valuation. The [integration test](https://github.com/Aatorx11/microburbs-task5/blob/main/policy.test.mjs) follows that sale from the input filter to the final estimate.
 
-A hidden chat button can still block the window underneath it. I adapted an existing desktop companion so the button holds onto the pointer during a drag and stops catching clicks the moment it begins to fade.
-
-<details>
-<summary>How I tested the interaction</summary>
-
-I checked that dragging the button didn't open a chat, that its position survived a layout change, and that reopening the chat preserved the draft. Chromium reproduced four failures before the change. Six checks passed afterwards, with some cursor input simulated.
-
-This adaptation builds on the desktop and chat features of Sutera and Joenardo.
-
-</details>
-
-### Council
-
-`Python` `AI agents`
-
-Six AI reviewers examine a proposal from different angles. The human chair decides what to do. I separated that decision from approval of the written minutes so the chair can correct the record before it is saved.
-
-<details>
-<summary>What happens if the chair sends a proposal back?</summary>
-
-The workflow archives the earlier round and starts another review. It checks the order of each step. If the same approval arrives twice, the second request returns without writing another copy.
-
-</details>
-
-### Sydney apartment valuation
-
-`Microburbs Hackathon` `Team project`
-
-A sale can take place before a valuation and only show up in the data years later. I worked on data cleaning, feature extraction and clustering design, and co-authored the team report.
-
-<details>
-<summary>How much history was visible at the time?</summary>
-
-When the team delayed records until the later transaction that revealed them, the share of properties with no visible prior sale rose from **18.79% to 30.30%** in an earlier development cohort.
-
-</details>
-
-[Technical report](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026#technical-report) · [Contributors](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026/blob/main/CONTRIBUTORS.md)
+| Project | Stack | Design decision |
+| --- | --- | --- |
+| [Agent coordination](https://github.com/Aatorx11/agent-coordination) | Python, SQLite | Record the intended action before sending it. If the reply is lost, check the outcome before allowing another dispatch. |
+| [Council review workflow](https://github.com/Aatorx11/council-workflow) | Python | Keep reviewer votes, the chair’s decision and approval of the minutes separate. Repeated approvals produce one record. |
+| [Desktop launcher](https://github.com/Aatorx11/desktop-companion) | JavaScript, Electron | Capture the pointer during a drag, stop intercepting clicks as the button fades and keep drafts when the editor closes. |
 
 ## Research
 
-### Medical report quality checks
+### [Verifying edits to generated reports](https://github.com/Aatorx11/report-edit-validation)
 
-`Python` `Data validation`
-
-I study how to check what changes when a model rewrites a medical report. One useful test is to replay the proposed edits against the original text and check whether they reproduce the result.
-
-<details>
-<summary>Where automation stops</summary>
-
-Consider the invented sentence “The finding is unchanged.” If two proposed edits both replace “unchanged”, applying them in a different order could change the result. The tool flags the overlap for review. Even a perfectly replayable edit can change the meaning, so this check alone cannot establish clinical accuracy.
-
-</details>
+Can an edit log explain every change in a rewritten report? I reconstruct the revised text from the original and reject ambiguous or overlapping edits. The [Python example](https://github.com/Aatorx11/report-edit-validation/blob/main/demo.py) uses a fictional inspection report. It catches unrecorded changes. Whether a recorded change is factually correct still requires review.
 
 ## Games & optimisation
 
-### Loadout Lab
-
-`Python` `Multi-objective optimisation`
-
-How much damage would you trade for extra health? My optimiser respects locked gear and shows the choices where improving one stat costs you another. One local run checked **3,958,752 combinations** and found **108 distinct trade-offs**.
+| Project | Stack | What the code demonstrates |
+| --- | --- | --- |
+| [Loadout Lab](https://github.com/Aatorx11/loadout-optimizer) | Python, NumPy | Search constrained equipment combinations in batches. Check the Pareto frontier against exhaustive comparisons on 300 seeded inputs. |
+| [Stillwater](https://github.com/Aatorx11/stillwater) | C++20 | Simulate a fishing session in fixed time steps and check that different frame schedules produce the same catches. |
+| [Blade / Ascent](https://github.com/Aatorx11/blade-ascent) | C++20 | Use the same geometry for a warning and the collision check, including movement near walls and pillars. |
+| [Jewellery simulator](https://github.com/Aatorx11/jewellery-simulator) | JavaScript | Account for processing costs, material loss and changes in value without charging twice for lost mass. |
+| [Pairing engine](https://github.com/Aatorx11/pairing-engine) | JavaScript | Find compatible pairs in either direction using ordered rules and binary search. |
+| [Interface sketchpad](https://github.com/Aatorx11/stillwater/tree/main/ui-sketch) | JavaScript | Keep the point under the cursor fixed during zoom and select the topmost shape across overlapping layers. |
 
 <details>
-<summary>Try a four-build example</summary>
+<summary>Stillwater · Windows prototype</summary>
 
-Maximise both damage and health, with a minimum health of 100. These values are illustrative.
+![Stillwater prototype showing the lakeside view and a live underwater panel](stillwater.webp)
 
-| Build | Damage | Health | Decision |
-| --- | ---: | ---: | --- |
-| A | 90 | 120 | Keep for health |
-| B | 100 | 105 | Keep for damage |
-| C | 85 | 110 | A beats C on both measures |
-| D | 110 | 95 | Below the health minimum |
-
-Raising the minimum to 110 leaves only A on the Pareto frontier. The large run compared equipment stats. Combat simulation was a separate experiment.
+The underwater panel reads the same simulation that determines the catch. The public C++ sample runs independently of Unreal Engine.
 
 </details>
 
-### Stillwater
-
-`Unreal Engine` `C++`
-
-Two empty casts can mean different things. A fish might never approach, or it might take the bait and escape. I tied the underwater view to the simulation so the player can see which happened.
-
-<details>
-<summary>See the Windows prototype and save test</summary>
-
-![The lakeside fishing prototype with a live underwater view on the right](stillwater.webp)
-
-A packaged-build test caught two fish, moved them into the aquarium and restarted the game. Both returned with matching IDs and weights.
-
-</details>
-
----
-
-I use AI coding tools to help implement and test my prototypes.
+Each repository includes a focused code sample and instructions for running the tests. I use AI coding tools for implementation and testing.
