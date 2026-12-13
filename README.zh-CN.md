@@ -1,110 +1,47 @@
 ![Tianheng Zhao，医疗 AI 与软件工程，澳大利亚悉尼](cover.svg)
 
-我是 **Tianheng Zhao**，在<strong>悉尼科技大学（UTS）</strong>攻读研究型硕士，研究如何评估 AI 生成的医学报告。做研究之外，我还开发桌面软件、优化工具和游戏。
+我是 **Tianheng Zhao**，在<strong>悉尼科技大学（UTS）</strong>攻读研究型硕士，研究如何评估 AI 生成的医学报告。我也用 Python、JavaScript 和 C++ 开发数据处理工具、决策辅助软件和实时模拟系统。
 
-[软件与 AI](#软件与-ai) · [学术研究](#学术研究) · [游戏与优化算法](#游戏与优化算法) · [English](README.md)
+[软件与数据](#软件与数据) · [学术研究](#学术研究) · [游戏与优化算法](#游戏与优化算法) · [English](https://github.com/Aatorx11)
 
-## 软件与 AI
+## 软件与数据
 
-<img align="right" src="dragon.png" alt="正在写手帐的白紫龙娘桌宠" width="112">
+### [悉尼公寓估价](https://github.com/Aatorx11/microburbs-task5)
 
-### 白紫龙娘桌宠
+我在 Microburbs 黑客松团队中参与了数据清洗、特征提取和聚类方案设计，并与队友共同撰写了[技术报告](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026#technical-report)。[团队贡献者名单](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026/blob/main/CONTRIBUTORS.md)
 
-`Electron` `JavaScript`
+个人仓库展示了我用 JavaScript 编写的历史数据筛选和估价程序。一套公寓在 7 月成交，9 月才公开成交价。给 8 月底的房产估价时，程序必须排除这笔交易。[集成测试](https://github.com/Aatorx11/microburbs-task5/blob/main/policy.test.mjs)展示了这条规则如何影响最终估价。
 
-聊天按钮明明消失了，鼠标却点不到下面的窗口。我在已有桌宠上改造了聊天入口。拖动时，鼠标移出按钮也能继续拖动。按钮开始淡出时，点击就能传给下层窗口。
-
-<details>
-<summary>如何检查按钮有没有挡住鼠标？</summary>
-
-我检查了拖动会不会误开聊天、重新布局后按钮会不会跑回原位，以及重新打开聊天时草稿还在不在。修改前在 Chromium 中复现了四项失败，修改后六项检查通过。部分光标输入来自模拟。
-
-桌宠和聊天功能沿用了 Sutera 与 Joenardo 的已有实现。
-
-</details>
-
-### Council 多智能体评审
-
-`Python` `AI Agent`
-
-六位 AI 评审从不同角度分析提案，由人担任议长并作出决定。我把议长裁决和批准纪要分成了两个步骤。即使结论已经定下，议长仍然可以纠正记录里的偏差。
-
-<details>
-<summary>议长把提案退回时会发生什么？</summary>
-
-程序先归档上一轮讨论，再开始下一轮评审。程序会检查每一步的顺序。同一份纪要如果收到了两次批准，第二次会直接返回，避免重复写入。
-
-</details>
-
-### 悉尼公寓估价
-
-`Microburbs Hackathon` `团队项目`
-
-一套公寓可能在估价前就成交了，但几年后再次出售时，旧交易才出现在数据里。我参与了数据清洗、特征提取和聚类设计，也是团队技术报告的共同作者。
-
-<details>
-<summary>估价当天到底能看到多少历史交易？</summary>
-
-团队把这类记录的可用日期推迟到能够查到它的那次转售。早期开发样本中，没有历史成交记录可用的房产比例从 **18.79% 上升到 30.30%**。
-
-</details>
-
-[团队技术报告](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026#technical-report) · [贡献者名单](https://github.com/machiyuan03/history-aware-apartment-valuation-hackathon-2026/blob/main/CONTRIBUTORS.md)
+| 项目 | 技术 | 我解决的问题 |
+| --- | --- | --- |
+| [多智能体任务协调](https://github.com/Aatorx11/agent-coordination) | Python、SQLite | 派发前先记录任务。回执丢失时，先核实任务是否完成，避免重复执行。 |
+| [Council 评审流程](https://github.com/Aatorx11/council-workflow) | Python | 分开记录评审意见、议长决定和纪要批准。重复提交同一次批准，只保存一份纪要。 |
+| [桌面悬浮入口](https://github.com/Aatorx11/desktop-companion) | JavaScript、Electron | 拖动时鼠标移出按钮也能继续操作。按钮淡出后不再拦截点击，重新打开编辑器时保留草稿。 |
 
 ## 学术研究
 
-### 医学报告改写与质量检查
+### [生成报告的修改校验](https://github.com/Aatorx11/report-edit-validation)
 
-`Python` `数据校验`
-
-我研究模型改写医学报告时，究竟改动了哪些内容。其中一个检查方法是把每处修改重新应用到原文，再看能否得到模型交付的结果。
-
-<details>
-<summary>哪些问题仍需要人来判断？</summary>
-
-举个虚构的例子。原文是“该发现无变化”，两条修改指令却都要替换“无变化”。执行顺序可能影响最后的结果，程序会标出冲突并交给人复核。即使每一处修改都能准确重放，也可能改变原意，因此不能只靠这项检查判断医学内容是否正确。
-
-</details>
+一份修改记录能否解释报告里的每一处变化？我用原文和修改记录重新生成报告，遇到位置不明确或范围重叠的修改就暂停处理。[Python 示例](https://github.com/Aatorx11/report-edit-validation/blob/main/demo.py)使用虚构的天文台检查记录，演示如何发现未经记录的改动。即使每一处修改都有记录，内容是否符合事实仍然需要复核。
 
 ## 游戏与优化算法
 
-### 远征配装室
-
-`Python` `多目标优化`
-
-为了多一些生命值，你愿意放弃多少伤害？我做的配装工具会保留锁定的装备，再列出各有优势的方案。一次本机测试检查了 **3,958,752 种组合**，得到 **108 组互有取舍的属性值**。
+| 项目 | 技术 | 代码展示的内容 |
+| --- | --- | --- |
+| [远征配装室](https://github.com/Aatorx11/loadout-optimizer) | Python、NumPy | 分批搜索符合限制的装备组合，保留那些提高一项属性就得牺牲另一项的方案。用 300 组随机输入逐一对照穷举结果。 |
+| [Stillwater](https://github.com/Aatorx11/stillwater) | C++20 | 按固定时间间隔推进钓鱼模拟，检验不同帧率下的渔获是否一致。 |
+| [Blade / Ascent](https://github.com/Aatorx11/blade-ascent) | C++20 | 让预警范围和碰撞判定使用同一套几何数据，检查靠近墙面和立柱时的移动边界。 |
+| [珠宝加工模拟](https://github.com/Aatorx11/jewellery-simulator) | JavaScript | 分开计算加工费、材料损耗和成品价值，避免因重量减少而重复扣减价值。 |
+| [配对规则引擎](https://github.com/Aatorx11/pairing-engine) | JavaScript | 用虚构植物演示如何按规则判断后代，也可以指定目标后代，反向查找可用的配对。 |
+| [界面草图编辑器](https://github.com/Aatorx11/stillwater/tree/main/ui-sketch) | JavaScript | 缩放时固定鼠标指向的画板位置，点击重叠图形时优先选中最上层。 |
 
 <details>
-<summary>用四组装备试算一次</summary>
+<summary>Stillwater 的 Windows 原型画面</summary>
 
-假设生命值不能低于 100，伤害和生命值都越高越好。下面使用虚构数据。
+![Stillwater 湖边场景与实时水下观察窗口](stillwater.webp)
 
-| 方案 | 伤害 | 生命值 | 结果 |
-| --- | ---: | ---: | --- |
-| A | 90 | 120 | 保留，生命值更高 |
-| B | 100 | 105 | 保留，伤害更高 |
-| C | 85 | 110 | A 的两项数值都更高 |
-| D | 110 | 95 | 生命值未达到要求 |
-
-把最低生命值提高到 110 后，只有 A 留在 Pareto 前沿。上面的近 396 万种组合只比较了装备属性，战斗模拟单独进行。
+水下画面直接读取决定渔获的模拟状态。公开的 C++ 模块可以脱离 Unreal Engine 单独运行。
 
 </details>
 
-### Stillwater 桌面钓鱼
-
-`Unreal Engine` `C++`
-
-同样是没钓到鱼，可能根本没有鱼靠近，也可能是咬钩后逃走了。我让水下画面跟随模拟状态变化，玩家能直接看到这一竿发生了什么。
-
-<details>
-<summary>查看 Windows 原型画面与存档测试</summary>
-
-![湖畔钓鱼原型，右侧显示实时水下状态](stillwater.webp)
-
-打包版测试捕获两条鱼，放进鱼缸后重新启动游戏。两条鱼都恢复了，编号和重量与保存前一致。
-
-</details>
-
----
-
-我使用 AI 编程工具辅助实现和测试个人原型。
+每个仓库都包含核心代码和测试运行说明。我使用 AI 编程工具辅助开发和测试。
